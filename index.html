@@ -194,7 +194,7 @@ footer{margin-top:48px;padding:22px 0 48px;border-top:1.5px solid var(--fg);colo
       </div>
       <div class="legend"><span><i></i>this engine, default configuration</span><span><i class="ref"></i>vLLM with its own speculation, its best text kind<sup><a href="#fn-vllm">*</a></sup></span></div>
       <p class="note">Default configuration: FP8 keys and values for the whole session, speculative decoding with exact verification, mean over eight kinds of text. Single sequence, T = 1, one RTX 5090. The vLLM bars are the same checkpoint on the same card with vLLM's own speculative decoding, at the fastest of four kinds of text (a different prompt set, measured earlier); without speculation vLLM decodes at 172 tok/s at 4k and 121 at 240k, and it does not fit past ~242k tokens. Method, per-optimization numbers and the list of rejected ideas are in the <a href="https://github.com/engine-overfitting/inkling-2-mini-rtx5090/blob/main/docs/OPTIMIZATIONS.md">repository</a>.</p>
-      <p class="note" id="fn-vllm"><sup>*</sup> The vLLM figures are our own local measurements on the same card, with settings we chose. They are a reference point only: vLLM tuned by people who know it well may reach higher peak performance than shown here.</p>
+      <p class="note" id="fn-vllm"><sup>*</sup> vLLM numbers are the best we could achieve locally on the same card. For reference only: expert tuning may do better.</p>
     </div>
     <div class="next"><b>○ point 002 · unfitted.</b> More model × hardware pairs will follow, each in its own repository. Have a pair you care about? <a href="https://github.com/orgs/engine-overfitting/discussions">Tell us in Discussions.</a></div>
   </section>
