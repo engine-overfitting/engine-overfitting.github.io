@@ -106,6 +106,8 @@ h2::before{content:"# ";color:var(--pt)}
 .legend i{display:inline-block;width:18px;height:9px;margin-right:6px;vertical-align:0;background:var(--bar)}
 .legend i.ref{background:repeating-linear-gradient(90deg,var(--gen) 0 6px,transparent 6px 10px)}
 .note{font-size:13.5px;color:var(--muted);margin-top:14px}
+sup{font-size:.75em;line-height:0}
+sup a{text-decoration:none}
 .next{margin-top:16px;padding:16px 20px;border:1.5px dashed var(--gen);color:var(--muted);font-size:15.5px;background:var(--panel)}
 .next b{font-family:var(--mono);color:var(--pt);font-weight:600}
 ol.method{margin:0;padding:0;list-style:none;counter-reset:m;border:1.5px solid var(--fg);background:var(--panel)}
@@ -185,13 +187,14 @@ footer{margin-top:48px;padding:22px 0 48px;border-top:1.5px solid var(--fg);colo
           <div class="line"><i class="bar ref" style="width:32.1%"></i><span>253.2</span></div></div></div>
         <div class="row"><div class="ctx">~966k</div><div class="lines">
           <div class="line"><i class="bar" style="width:21.6%"></i><span><b>170.2</b></span></div>
-          <div class="line"><span>vLLM: does not fit</span></div></div></div>
+          <div class="line"><span>vLLM: does not fit<sup><a href="#fn-vllm">*</a></sup></span></div></div></div>
         <div class="row"><div class="ctx">~1.046M</div><div class="lines">
           <div class="line"><i class="bar" style="width:17.9%"></i><span><b>141.0</b></span></div>
-          <div class="line"><span>vLLM: does not fit</span></div></div></div>
+          <div class="line"><span>vLLM: does not fit<sup><a href="#fn-vllm">*</a></sup></span></div></div></div>
       </div>
-      <div class="legend"><span><i></i>this engine, default configuration</span><span><i class="ref"></i>vLLM with its own speculation, its best text kind</span></div>
+      <div class="legend"><span><i></i>this engine, default configuration</span><span><i class="ref"></i>vLLM with its own speculation, its best text kind<sup><a href="#fn-vllm">*</a></sup></span></div>
       <p class="note">Default configuration: FP8 keys and values for the whole session, speculative decoding with exact verification, mean over eight kinds of text. Single sequence, T = 1, one RTX 5090. The vLLM bars are the same checkpoint on the same card with vLLM's own speculative decoding, at the fastest of four kinds of text (a different prompt set, measured earlier); without speculation vLLM decodes at 172 tok/s at 4k and 121 at 240k, and it does not fit past ~242k tokens. Method, per-optimization numbers and the list of rejected ideas are in the <a href="https://github.com/engine-overfitting/inkling-2-mini-rtx5090/blob/main/docs/OPTIMIZATIONS.md">repository</a>.</p>
+      <p class="note" id="fn-vllm"><sup>*</sup> The vLLM figures are our own local measurements on the same card, with settings we chose. They are a reference point only: vLLM tuned by people who know it well may reach higher peak performance than shown here.</p>
     </div>
     <div class="next"><b>○ point 002 · unfitted.</b> More model × hardware pairs will follow, each in its own repository. Have a pair you care about? <a href="https://github.com/orgs/engine-overfitting/discussions">Tell us in Discussions.</a></div>
   </section>
