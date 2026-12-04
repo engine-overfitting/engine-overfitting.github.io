@@ -94,7 +94,7 @@ h2::before{content:"# ";color:var(--pt)}
 .stat b{display:block;font-family:var(--mono);font-size:24px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-weight:700;color:var(--fit)}
 .stat span{font-size:13px;color:var(--muted)}
 .bars{margin-top:24px;display:grid;gap:14px}
-.row{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:center}
+.row{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}
 .row .ctx{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
 .lines{display:grid;gap:4px;min-width:0}
 .line{display:flex;align-items:center;gap:8px;min-width:0}
@@ -176,22 +176,22 @@ footer{margin-top:48px;padding:22px 0 48px;border-top:1.5px solid var(--fg);colo
         <div class="stat"><b>141</b><span>tok/s at ~1.046M tokens</span></div>
         <div class="stat"><b>0.009×</b><span>of the noise floor: quality cost at ~950k</span></div>
       </div>
-      <div class="bars" role="img" aria-label="Plain decode speed in tokens per second by context length, this engine against vLLM on the same card">
-        <div class="row"><div class="ctx">4k</div><div class="lines">
-          <div class="line"><i class="bar" style="width:60%"></i><span><b>241.1</b> tok/s</span></div>
-          <div class="line"><i class="bar ref" style="width:42.8%"></i><span>172.0</span></div></div></div>
-        <div class="row"><div class="ctx">32k</div><div class="lines">
-          <div class="line"><i class="bar" style="width:54.4%"></i><span><b>218.7</b></span></div>
-          <div class="line"><i class="bar ref" style="width:41.5%"></i><span>166.7</span></div></div></div>
-        <div class="row"><div class="ctx">240k</div><div class="lines">
-          <div class="line"><i class="bar" style="width:38.8%"></i><span><b>155.9</b></span></div>
-          <div class="line"><i class="bar ref" style="width:30.2%"></i><span>121.4</span></div></div></div>
+      <div class="bars" role="img" aria-label="Decode speed of the default configuration in tokens per second by context length, next to vLLM with its own speculative decoding on the same card">
+        <div class="row"><div class="ctx">~4k</div><div class="lines">
+          <div class="line"><i class="bar" style="width:62.0%"></i><span><b>488.5</b> tok/s</span></div>
+          <div class="line"><i class="bar ref" style="width:39.1%"></i><span>308.3</span></div></div></div>
+        <div class="row"><div class="ctx">~240k</div><div class="lines">
+          <div class="line"><i class="bar" style="width:43.3%"></i><span><b>340.8</b></span></div>
+          <div class="line"><i class="bar ref" style="width:32.1%"></i><span>253.2</span></div></div></div>
         <div class="row"><div class="ctx">~966k</div><div class="lines">
-          <div class="line"><i class="bar" style="width:21.7%"></i><span><b>87.2</b></span></div>
+          <div class="line"><i class="bar" style="width:21.6%"></i><span><b>170.2</b></span></div>
+          <div class="line"><span>vLLM: does not fit</span></div></div></div>
+        <div class="row"><div class="ctx">~1.046M</div><div class="lines">
+          <div class="line"><i class="bar" style="width:17.9%"></i><span><b>141.0</b></span></div>
           <div class="line"><span>vLLM: does not fit</span></div></div></div>
       </div>
-      <div class="legend"><span><i></i>this engine, plain decode</span><span><i class="ref"></i>vLLM, same checkpoint and card</span></div>
-      <p class="note">The figures above are the default configuration near 1M tokens: FP8 keys and values throughout, speculative decoding with exact verification, mean over eight kinds of text; the same configuration runs at 488 tok/s at ~4k and 341 at ~240k. The bars are plain decoding without speculation against vLLM, measured earlier on four kinds of text. Everything is a single sequence at T = 1 on one RTX 5090. Method, per-optimization numbers and the list of rejected ideas are in the <a href="https://github.com/engine-overfitting/inkling-2-mini-rtx5090/blob/main/docs/OPTIMIZATIONS.md">repository</a>.</p>
+      <div class="legend"><span><i></i>this engine, default configuration</span><span><i class="ref"></i>vLLM with its own speculation, its best text kind</span></div>
+      <p class="note">Default configuration: FP8 keys and values for the whole session, speculative decoding with exact verification, mean over eight kinds of text. Single sequence, T = 1, one RTX 5090. The vLLM bars are the same checkpoint on the same card with vLLM's own speculative decoding, at the fastest of four kinds of text (a different prompt set, measured earlier); without speculation vLLM decodes at 172 tok/s at 4k and 121 at 240k, and it does not fit past ~242k tokens. Method, per-optimization numbers and the list of rejected ideas are in the <a href="https://github.com/engine-overfitting/inkling-2-mini-rtx5090/blob/main/docs/OPTIMIZATIONS.md">repository</a>.</p>
     </div>
     <div class="next"><b>○ point 002 · unfitted.</b> More model × hardware pairs will follow, each in its own repository. Have a pair you care about? <a href="https://github.com/orgs/engine-overfitting/discussions">Tell us in Discussions.</a></div>
   </section>
