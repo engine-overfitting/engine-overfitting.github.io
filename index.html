@@ -50,18 +50,18 @@ h1 em{font-style:normal;color:var(--fit)}
 figure{margin:34px 0 0}
 .plot{border:1.5px solid var(--fg);background:var(--panel);padding:14px 14px 8px}
 svg.fit{display:block;width:100%;height:auto}
-svg.fit .cell{fill:var(--panel);stroke:var(--gen);stroke-width:1.2;stroke-dasharray:4 4}
-svg.fit .cell.on{fill:none;stroke:var(--fg);stroke-width:1.8;stroke-dasharray:none}
-svg.fit .lit{fill:var(--fit)}
-svg.fit .q{font-family:var(--mono);font-size:15px;fill:var(--gen)}
-svg.fit .zoom{stroke:var(--gen);stroke-width:1;fill:none}
-svg.fit .roof{stroke:var(--pt);stroke-width:2.2}
-svg.fit .gen{stroke:var(--fg);stroke-width:1.6;stroke-dasharray:6 5}
+svg.fit .ax{stroke:var(--fg);stroke-width:1.5}
+svg.fit .zone{fill:var(--fit);opacity:.06}
+svg.fit .stop{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 5}
+svg.fit .val{fill:none;stroke:var(--pt);stroke-width:2.2;stroke-dasharray:8 6}
+svg.fit .over{fill:none;stroke:var(--fit);stroke-width:3;stroke-linejoin:round}
+svg.fit .pt{fill:var(--panel);stroke:var(--pt);stroke-width:2}
+svg.fit .win{fill:var(--fit);stroke:var(--panel);stroke-width:2}
 svg.fit .lab{font-family:var(--mono);font-size:12.5px;fill:var(--muted)}
 svg.fit .lab.ov{fill:var(--fit);font-weight:700}
-svg.fit .lab.hi{fill:var(--pt);font-weight:700}
+svg.fit .lab.hi{fill:var(--fg);font-weight:700}
+svg.fit .lab.vl{fill:var(--pt)}
 svg.fit .axl{font-family:var(--mono);font-size:11.5px;fill:var(--muted)}
-svg.fit .axl.on{fill:var(--fg);font-weight:700}
 figcaption,.cap{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:10px}
 figcaption b,.cap b{color:var(--fg)}
 section{padding:44px 0 8px}
@@ -126,20 +126,26 @@ footer{margin-top:48px;padding:22px 0 48px;border-top:1.5px solid var(--fg);colo
       <a class="btn" href="https://github.com/orgs/engine-overfitting/discussions">Join the discussion</a>
     </div>
     <figure>
-      <div class="plot"><svg class="fit" viewBox="0 0 840 310" role="img" aria-label="A grid of model and hardware pairs with one cell filled in: Inkling 2 Mini on the RTX 5090. Zoomed in, that cell is a gauge: a general runtime reaches 172 tokens per second, this engine 241, and the limit of the pair is 302.">
-  <text class="axl" x="150" y="24">hardware</text><text class="axl" x="140" y="24" text-anchor="end">model  /</text>
-  <text class="axl on" x="182.0" y="52" text-anchor="middle">RTX 5090</text><text class="axl" x="256.0" y="52" text-anchor="middle">···</text><text class="axl" x="330.0" y="52" text-anchor="middle">···</text><text class="axl" x="404.0" y="52" text-anchor="middle">···</text><text class="axl on" x="140" y="98.0" text-anchor="end">Inkling 2 Mini</text><text class="axl" x="140" y="172.0" text-anchor="end">···</text><text class="axl" x="140" y="246.0" text-anchor="end">···</text><path class="zoom" d="M214,62 L520,46 M214,126 L520,276"/><rect class="lit" x="150" y="74.9" width="64" height="51.1"/><rect class="cell on" x="150" y="62" width="64" height="64"/><rect class="cell" x="224" y="62" width="64" height="64"/><text class="q" x="256.0" y="99.0" text-anchor="middle">?</text><rect class="cell" x="298" y="62" width="64" height="64"/><text class="q" x="330.0" y="99.0" text-anchor="middle">?</text><rect class="cell" x="372" y="62" width="64" height="64"/><text class="q" x="404.0" y="99.0" text-anchor="middle">?</text><rect class="cell" x="150" y="136" width="64" height="64"/><text class="q" x="182.0" y="173.0" text-anchor="middle">?</text><rect class="cell" x="224" y="136" width="64" height="64"/><text class="q" x="256.0" y="173.0" text-anchor="middle">?</text><rect class="cell" x="298" y="136" width="64" height="64"/><text class="q" x="330.0" y="173.0" text-anchor="middle">?</text><rect class="cell" x="372" y="136" width="64" height="64"/><text class="q" x="404.0" y="173.0" text-anchor="middle">?</text><rect class="cell" x="150" y="210" width="64" height="64"/><text class="q" x="182.0" y="247.0" text-anchor="middle">?</text><rect class="cell" x="224" y="210" width="64" height="64"/><text class="q" x="256.0" y="247.0" text-anchor="middle">?</text><rect class="cell" x="298" y="210" width="64" height="64"/><text class="q" x="330.0" y="247.0" text-anchor="middle">?</text><rect class="cell" x="372" y="210" width="64" height="64"/><text class="q" x="404.0" y="247.0" text-anchor="middle">?</text>
-  <rect class="lit" x="520" y="92.4" width="74" height="183.6"/>
-  <rect class="cell on" x="520" y="46" width="74" height="230"/>
-  <line class="roof" x1="512" y1="46" x2="602" y2="46"/>
-  <line class="gen" x1="512" y1="145.0" x2="602" y2="145.0"/>
-  <text class="lab hi" x="610" y="50">302 · limit of this pair</text>
-  <text class="lab" x="610" y="65">every kernel at the bus's peak</text>
-  <text class="lab ov" x="610" y="96.4">241 · this engine</text>
-  <text class="lab" x="610" y="149.0">172 · general runtime</text>
-  <text class="axl" x="557.0" y="294" text-anchor="middle">tok/s, plain decode, 4k</text>
+      <div class="plot"><svg class="fit" viewBox="0 0 840 330" role="img" aria-label="The textbook overfitting plot. Two loss curves over engineering effort. The loss on every other model and machine falls, then rises; a general runtime stops at its minimum. The loss on our one pair keeps falling to zero, and that is where we go.">
+  <rect class="zone" x="359.4" y="20" width="410.6" height="266"/>
+  <line class="ax" x1="56" y1="286" x2="784" y2="286"/><line class="ax" x1="56" y1="14" x2="56" y2="286"/>
+  <line class="stop" x1="359.4" y1="20" x2="359.4" y2="286"/>
+  <path class="val" d="M56.0,73.6 L64.9,81.5 L73.8,88.9 L82.8,95.8 L91.7,102.3 L100.6,108.4 L109.5,114.2 L118.5,119.6 L127.4,124.7 L136.3,129.4 L145.2,133.9 L154.2,138.1 L163.1,142.1 L172.0,145.8 L180.9,149.3 L189.9,152.6 L198.8,155.6 L207.7,158.5 L216.7,161.3 L225.6,163.8 L234.5,166.2 L243.4,168.5 L252.4,170.6 L261.3,172.6 L270.2,174.4 L279.1,176.2 L288.1,177.8 L297.0,179.3 L305.9,180.4 L314.8,181.3 L323.8,182.0 L332.7,182.5 L341.6,182.8 L350.5,183.0 L359.4,183.0 L368.4,182.8 L377.3,182.6 L386.2,182.2 L395.1,181.7 L404.1,181.0 L413.0,180.3 L421.9,179.4 L430.9,178.5 L439.8,177.4 L448.7,176.3 L457.6,175.0 L466.5,173.7 L475.5,172.3 L484.4,170.8 L493.3,169.2 L502.2,167.6 L511.2,165.9 L520.1,164.1 L529.0,162.2 L538.0,160.3 L546.9,158.3 L555.8,156.2 L564.7,154.1 L573.6,151.9 L582.6,149.6 L591.5,147.3 L600.4,145.0 L609.4,142.6 L618.3,140.1 L627.2,137.6 L636.1,135.0 L645.0,132.4 L654.0,129.7 L662.9,126.9 L671.8,124.2 L680.8,121.3 L689.7,118.5 L698.6,115.5 L707.5,112.6 L716.5,109.6 L725.4,106.5 L734.3,103.4 L743.2,100.3 L752.1,97.1 L761.1,93.9 L770.0,90.6"/>
+  <path class="over" d="M56.0,68.9 L64.9,80.5 L73.8,91.5 L82.8,101.9 L91.7,111.7 L100.6,121.0 L109.5,129.7 L118.5,138.0 L127.4,145.8 L136.3,153.3 L145.2,160.3 L154.2,166.9 L163.1,173.1 L172.0,179.1 L180.9,184.6 L189.9,189.9 L198.8,194.9 L207.7,199.6 L216.7,204.1 L225.6,208.3 L234.5,212.3 L243.4,216.1 L252.4,219.7 L261.3,223.0 L270.2,226.2 L279.1,229.2 L288.1,232.1 L297.0,234.8 L305.9,237.3 L314.8,239.7 L323.8,242.0 L332.7,244.1 L341.6,246.2 L350.5,248.1 L359.4,249.9 L368.4,251.6 L377.3,253.2 L386.2,254.8 L395.1,256.2 L404.1,257.6 L413.0,258.9 L421.9,260.1 L430.9,261.3 L439.8,262.4 L448.7,263.4 L457.6,264.4 L466.5,265.3 L475.5,266.2 L484.4,267.0 L493.3,267.8 L502.2,268.5 L511.2,269.2 L520.1,269.9 L529.0,270.5 L538.0,271.1 L546.9,271.7 L555.8,272.2 L564.7,272.7 L573.6,273.1 L582.6,273.6 L591.5,274.0 L600.4,274.4 L609.4,274.8 L618.3,275.1 L627.2,275.5 L636.1,275.8 L645.0,276.1 L654.0,276.4 L662.9,276.6 L671.8,276.9 L680.8,277.1 L689.7,277.4 L698.6,277.6 L707.5,277.8 L716.5,278.0 L725.4,278.2 L734.3,278.3 L743.2,278.5 L752.1,278.6 L761.1,278.8 L770.0,278.9"/>
+  <circle class="pt" cx="359.4" cy="183.0" r="5"/>
+  <circle class="win" cx="770" cy="278.9" r="6"/>
+  <text class="lab" x="349.4" y="36" text-anchor="end">early stopping:</text>
+  <text class="lab" x="349.4" y="52" text-anchor="end">a general runtime ships here</text>
+  <text class="lab hi" x="373.4" y="36">overfitting starts here.</text>
+  <text class="lab hi" x="373.4" y="52">we call it the starting line.</text>
+  <text class="lab vl" x="430" y="206">loss on every other model and machine</text>
+  <text class="lab vl" x="430" y="222">(not a goal)</text>
+  <text class="lab ov" x="756" y="248.89999999999998" text-anchor="end">loss on Inkling 2 Mini × RTX 5090</text>
+  <text class="lab ov" x="756" y="264.9" text-anchor="end">→ 0</text>
+  <text class="axl" x="784" y="306" text-anchor="end">engineering effort →</text>
+  <text class="axl" x="44" y="18" transform="rotate(-90 44 18)" text-anchor="end">loss →</text>
 </svg></div>
-      <figcaption><b>Fig. 1</b> — Every cell is one model on one machine, and every cell has its own ceiling. A general runtime puts the same design in all of them. We take one cell and fit the design to it until the gap to its ceiling is gone; that design fits no other cell, and that is the point.</figcaption>
+      <figcaption><b>Fig. 1</b> — The textbook picture of overfitting, read the other way round. Loss is how far an engine is from the best a given model can do on a given machine. A general runtime stops where the dashed curve is lowest. We keep going until the solid one reaches zero, and let the dashed one go wherever it goes.</figcaption>
     </figure>
   </div>
 
