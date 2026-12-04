@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engine Overfitting</title>
+<meta name="description" content="One model, one piece of hardware, one engine fitted to that pair as tightly as the bytes, the bandwidth and the kernels allow.">
+<meta property="og:title" content="Engine Overfitting">
+<meta property="og:description" content="One model, one piece of hardware, one engine fitted to that pair.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://engine-overfitting.github.io/">
+<style>
+:root{
+  --bg:#f7f6f2; --panel:#ffffff; --fg:#1b1a17; --muted:#66635b; --line:#e2dfd6;
+  --accent:#b4451f; --accent-soft:#f3e2da; --ref:#b9b5aa; --ok:#2f7d55;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#161512; --panel:#1f1e1a; --fg:#ece9e1; --muted:#a19d92; --line:#34322c;
+    --accent:#e8794f; --accent-soft:#3a251c; --ref:#5d5a51; --ok:#5fbf8c; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-weight:600;letter-spacing:-.01em;color:var(--fg)}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+nav a{color:var(--muted)}
+nav a:hover{color:var(--fg);text-decoration:none}
+.hero{padding:56px 0 40px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.08;letter-spacing:-.025em;margin:0 0 20px;font-weight:650;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:clamp(18px,2.4vw,21px);color:var(--muted);max-width:62ch;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:15px;font-weight:550}
+.btn:hover{text-decoration:none;border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:13px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 22px;font-weight:600}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.three h3{font-size:18px;margin:0 0 6px;letter-spacing:-.01em}
+.three p{margin:0;color:var(--muted);font-size:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+.card h3{margin:0;font-size:24px;letter-spacing:-.015em}
+.pair{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0 0 8px}
+.card p{margin:12px 0 0;color:var(--muted);max-width:70ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:22px 0 6px}
+.stat{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-weight:650}
+.stat span{font-size:13.5px;color:var(--muted)}
+.bars{margin-top:26px;display:grid;gap:16px}
+.row{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
+.row .ctx{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.lines{display:grid;gap:4px;min-width:0}
+.line{display:flex;align-items:center;gap:8px;min-width:0}
+.bar{height:12px;border-radius:3px;background:var(--accent);flex:none;min-width:2px}
+.bar.ref{background:var(--ref)}
+.line span{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.line span b{color:var(--fg);font-weight:600}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:16px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--accent)}
+.legend i.ref{background:var(--ref)}
+.note{font-size:13.5px;color:var(--muted);margin-top:14px}
+.next{margin-top:18px;padding:18px 22px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:16px}
+ol.method{margin:0;padding-left:1.2em;display:grid;gap:10px;max-width:72ch}
+ol.method li::marker{font-family:var(--mono);color:var(--accent);font-size:14px}
+ol.method b{font-weight:600}
+footer{padding:34px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">engine<span>·</span>overfitting</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#method">Method</a>
+      <a href="https://github.com/orgs/engine-overfitting/discussions">Discussions</a>
+      <a href="https://github.com/engine-overfitting">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>One model. One machine.<br><em>One engine, fitted to exactly that pair.</em></h1>
+    <p class="lead">General runtimes serve every model on every device and leave performance on the table for each of them. We do the opposite: take a single model and a single piece of hardware, and build the engine that pair deserves, as tight as the bytes, the bandwidth and the kernels allow.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/engine-overfitting/inkling-2-mini-rtx5090">See the first engine</a>
+      <a class="btn" href="https://github.com/orgs/engine-overfitting/discussions">Join the discussion</a>
+    </div>
+  </div>
+
+  <section>
+    <h2>The idea</h2>
+    <div class="three">
+      <div><h3>Overfit on purpose</h3><p>Tensor shapes, loop counts, instruction sets and the memory budget are written into the code. Nothing is abstracted for a model or a card we are not running.</p></div>
+      <div><h3>Derive, then measure</h3><p>Designs start from the model's structure and the arithmetic of the hardware. A claim becomes a fact only after it ran on the target machine.</p></div>
+      <div><h3>Stop at the floor</h3><p>Every kernel is put next to its byte floor: bytes read divided by the bus's measured peak rate. That tells us what is left, and when to stop.</p></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="card">
+      <p class="pair">model × hardware</p>
+      <h3><a href="https://github.com/engine-overfitting/inkling-2-mini-rtx5090">Inkling 2 Mini × RTX 5090</a></h3>
+      <p>A single-user engine for a looped MoE language model on one 32 GB consumer card: resident sessions, a usable 1M-token context, and speculative decoding whose verification is exact, so replies come from the model's own distribution.</p>
+      <div class="stats">
+        <div class="stat"><b>1,048,576</b><span>tokens of context on 32 GB</span></div>
+        <div class="stat"><b>241</b><span>tok/s plain decode at 4k</span></div>
+        <div class="stat"><b>311 – 439</b><span>tok/s with speculation at 4k</span></div>
+        <div class="stat"><b>2.4 s</b><span>process start to ready</span></div>
+      </div>
+      <div class="bars" role="img" aria-label="Plain decode speed in tokens per second by context length, this engine against vLLM on the same card">
+        <div class="row"><div class="ctx">4k</div><div class="lines">
+          <div class="line"><i class="bar" style="width:60%"></i><span><b>241.1</b> tok/s</span></div>
+          <div class="line"><i class="bar ref" style="width:42.8%"></i><span>172.0</span></div></div></div>
+        <div class="row"><div class="ctx">32k</div><div class="lines">
+          <div class="line"><i class="bar" style="width:54.4%"></i><span><b>218.7</b></span></div>
+          <div class="line"><i class="bar ref" style="width:41.5%"></i><span>166.7</span></div></div></div>
+        <div class="row"><div class="ctx">240k</div><div class="lines">
+          <div class="line"><i class="bar" style="width:38.8%"></i><span><b>155.9</b></span></div>
+          <div class="line"><i class="bar ref" style="width:30.2%"></i><span>121.4</span></div></div></div>
+        <div class="row"><div class="ctx">~966k</div><div class="lines">
+          <div class="line"><i class="bar" style="width:21.7%"></i><span><b>87.2</b></span></div>
+          <div class="line"><span>vLLM: does not fit</span></div></div></div>
+      </div>
+      <div class="legend"><span><i></i>this engine, plain decode</span><span><i class="ref"></i>vLLM, same checkpoint and card</span></div>
+      <p class="note">Single sequence, T = 1, no speculation in the bars; measured on one RTX 5090. With speculation the same contexts run at 311 – 439, 266 – 437, 226 – 346 and 139 – 252 tok/s depending on the drafter and the kind of text. Method, per-optimization numbers and the list of rejected ideas are in the <a href="https://github.com/engine-overfitting/inkling-2-mini-rtx5090/blob/main/docs/OPTIMIZATIONS.md">repository</a>.</p>
+    </div>
+    <div class="next">More model × hardware pairs will follow, each in its own repository. Have a pair you care about? <a href="https://github.com/orgs/engine-overfitting/discussions">Tell us in Discussions.</a></div>
+  </section>
+
+  <section id="method">
+    <h2>How we work</h2>
+    <ol class="method">
+      <li><b>Reason from the problem.</b> Bytes per token, bytes per expert, bandwidth, kernel shapes. Existing engines are a cross-check, never the reason for a decision.</li>
+      <li><b>Measure on the target.</b> Model cards, docs and blog numbers are claims until they ran here.</li>
+      <li><b>Label every number</b> as measured, derived or claimed. Designs rest on the first two.</li>
+      <li><b>Falsify first.</b> Compute an idea's upper bound from numbers already measured before building it, write the stop rule in advance, and record the negative results.</li>
+      <li><b>Keep the output honest.</b> Exact paths stay bit-identical; approximations are priced against the model's own numerical noise floor and ship with their quality numbers.</li>
+    </ol>
+    <p class="note">The long version, including what it takes to keep a card alive at its power cap, is in <a href="https://github.com/engine-overfitting/inkling-2-mini-rtx5090/blob/main/AGENTS.md">AGENTS.md</a>.</p>
+  </section>
+
+  <footer>
+    <span>Engine Overfitting</span>
+    <span><a href="https://github.com/engine-overfitting">GitHub</a> · <a href="https://github.com/orgs/engine-overfitting/discussions">Discussions</a></span>
+  </footer>
+</div>
+</body>
+</html>
