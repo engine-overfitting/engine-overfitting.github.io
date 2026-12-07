@@ -174,22 +174,22 @@ footer{margin-top:48px;padding:22px 0 48px;border-top:1.5px solid var(--fg);colo
       <p>A single-user engine for a looped MoE language model on one 32 GB consumer card: resident sessions, a usable 1M-token context, and speculative decoding whose verification is exact, so replies come from the model's own distribution.</p>
       <div class="stats">
         <div class="stat"><b>1,048,576</b><span>tokens of context on 32 GB</span></div>
-        <div class="stat"><b>191</b><span>tok/s at ~966k tokens</span></div>
-        <div class="stat"><b>161</b><span>tok/s at ~1.046M tokens</span></div>
+        <div class="stat"><b>198</b><span>tok/s at ~966k tokens</span></div>
+        <div class="stat"><b>170</b><span>tok/s at ~1.046M tokens</span></div>
         <div class="stat"><b>2.4 s</b><span>process start to ready</span></div>
       </div>
       <div class="bars" role="img" aria-label="Decode speed of the default configuration in tokens per second by context length, next to vLLM with its own speculative decoding on the same card">
         <div class="row"><div class="ctx">~4k</div><div class="lines">
-          <div class="line"><i class="bar" style="width:62.0%"></i><span><b>404.8</b> tok/s</span></div>
-          <div class="line"><i class="bar ref" style="width:40.6%"></i><span>264.8</span></div></div></div>
+          <div class="line"><i class="bar" style="width:62.0%"></i><span><b>438.5</b> tok/s</span></div>
+          <div class="line"><i class="bar ref" style="width:37.4%"></i><span>264.8</span></div></div></div>
         <div class="row"><div class="ctx">~240k</div><div class="lines">
-          <div class="line"><i class="bar" style="width:51.2%"></i><span><b>334.0</b></span></div>
-          <div class="line"><i class="bar ref" style="width:32.9%"></i><span>215.1</span></div></div></div>
+          <div class="line"><i class="bar" style="width:51.0%"></i><span><b>361.0</b></span></div>
+          <div class="line"><i class="bar ref" style="width:30.4%"></i><span>215.1</span></div></div></div>
         <div class="row"><div class="ctx">~966k</div><div class="lines">
-          <div class="line"><i class="bar" style="width:29.3%"></i><span><b>191.2</b></span></div>
+          <div class="line"><i class="bar" style="width:27.9%"></i><span><b>197.5</b></span></div>
           <div class="line"><span>vLLM: does not fit<sup><a href="#fn-vllm">*</a></sup></span></div></div></div>
         <div class="row"><div class="ctx">~1.046M</div><div class="lines">
-          <div class="line"><i class="bar" style="width:24.7%"></i><span><b>161.2</b></span></div>
+          <div class="line"><i class="bar" style="width:24.0%"></i><span><b>169.6</b></span></div>
           <div class="line"><span>vLLM: does not fit<sup><a href="#fn-vllm">*</a></sup></span></div></div></div>
       </div>
       <div class="legend"><span><i></i>this engine, default configuration</span><span><i class="ref"></i>vLLM with its own speculation<sup><a href="#fn-vllm">*</a></sup></span></div>
