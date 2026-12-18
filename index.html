@@ -108,6 +108,11 @@ h2::before{content:"# ";color:var(--pt)}
 .note{font-size:13.5px;color:var(--muted);margin-top:14px}
 sup{font-size:.75em;line-height:0}
 sup a{text-decoration:none}
+.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.soon-card{border:1.5px dashed var(--gen);background:var(--panel);padding:18px 20px}
+.soon-card h3{margin:0;font-family:var(--mono);font-size:17px;letter-spacing:-.02em;color:var(--muted)}
+.soon-card p{margin:8px 0 0;color:var(--muted);font-size:14.5px}
+.soon-card .pair{margin:0 0 6px}
 .next{margin-top:16px;padding:16px 20px;border:1.5px dashed var(--gen);color:var(--muted);font-size:15.5px;background:var(--panel)}
 .next b{font-family:var(--mono);color:var(--pt);font-weight:600}
 ol.method{margin:0;padding:0;list-style:none;counter-reset:m;border:1.5px solid var(--fg);background:var(--panel)}
@@ -196,7 +201,11 @@ footer{margin-top:48px;padding:22px 0 48px;border-top:1.5px solid var(--fg);colo
       <p class="note">Default configuration, zero output deviation: FP8 keys and values, losslessly packed at long context, speculative decoding with exact verification. First reply from a freshly restored session, three seeds × eight kinds of text, shown as the speed of a workload with equal tokens from each kind; single sequence, T = 1, one RTX 5090. Average accepted length (tokens emitted per verify round, weighted the same way): 3.16 / 3.27 / 3.88 / 3.56 at the four contexts, with a draft width of 3 below 700,000 rows and 5 at or above, and copy proposals of up to 15 tokens. The vLLM bars are the same checkpoint on the same card, averaged the same way over four of those kinds, where this engine runs at 339.9 and 284.1 tok/s. Method, per-optimization numbers and the list of rejected ideas are in the <a href="https://github.com/engine-overfitting/inkling-2-mini-rtx5090/blob/main/docs/OPTIMIZATIONS.md">repository</a>.</p>
       <p class="note" id="fn-vllm"><sup>*</sup> vLLM numbers are the best we could achieve locally on the same card. For reference only: expert tuning may do better.</p>
     </div>
-    <div class="next"><b>○ point 002 · unfitted.</b> More model × hardware pairs will follow, each in its own repository. Have a pair you care about? <a href="https://github.com/orgs/engine-overfitting/discussions">Tell us in Discussions.</a></div>
+    <div class="soon">
+      <div class="soon-card"><p class="pair">○ point 002 · coming soon</p><h3>Inkling 2 Mini × NVIDIA GB10</h3><p>A second machine for the same model: unified memory instead of a discrete card.</p></div>
+      <div class="soon-card"><p class="pair">○ point 003 · coming soon</p><h3>Inkling 2 Mini × NVIDIA H200</h3><p>The same model on a data-center GPU with 141 GB of HBM3e.</p></div>
+    </div>
+    <div class="next">More model × hardware pairs will follow, each in its own repository. Have a pair you care about? <a href="https://github.com/orgs/engine-overfitting/discussions">Tell us in Discussions.</a></div>
   </section>
 
   <section id="method">
