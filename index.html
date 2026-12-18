@@ -39,6 +39,14 @@ nav a:hover{color:var(--fit);text-decoration:none}
 .hero{padding:36px 0 28px}
 .log{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0 0 18px;white-space:pre-wrap}
 .log b{color:var(--fit);font-weight:600}
+.log + .log{margin-top:-14px}
+.log .dots i{font-style:normal;color:var(--fit)}
+@media (prefers-reduced-motion: no-preference){
+  .log .dots i{animation:blink 1.4s infinite both}
+  .log .dots i:nth-child(2){animation-delay:.2s}
+  .log .dots i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,80%,100%{opacity:.15}40%{opacity:1}}
+}
 h1{font-family:var(--mono);font-size:clamp(28px,5.4vw,50px);line-height:1.12;letter-spacing:-.035em;margin:0 0 18px;font-weight:700;text-wrap:balance}
 h1 em{font-style:normal;color:var(--fit)}
 .lead{font-size:clamp(17px,2.2vw,19.5px);color:var(--muted);max-width:64ch;margin:0}
@@ -137,6 +145,7 @@ footer{margin-top:48px;padding:22px 0 48px;border-top:1.5px solid var(--fg);colo
 
   <div class="hero">
     <p class="log">epoch 0001  pairs=1  target=(Inkling 2 Mini, RTX 5090)  <b>train_loss → 0</b>  generalization: not a goal</p>
+    <p class="log run">epoch 0002  pairs=1  target=(Inkling 2 Mini, GB10)  <span class="dots" aria-label="still fitting"><i>.</i><i>.</i><i>.</i></span></p>
     <h1>One model. One machine.<br><em>One engine, fitted to exactly that pair.</em></h1>
     <p class="lead">A general runtime has to work for every model on every device, so no single pair gets everything it could. We do the opposite: take a single model and a single piece of hardware, and build the engine that pair deserves, as tight as the bytes, the bandwidth and the kernels allow.</p>
     <div class="cta">
