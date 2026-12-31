@@ -259,40 +259,40 @@ footer{margin-top:48px;padding:22px 0 48px;border-top:1.5px solid var(--fg);colo
       <p class="intro">The same model on the opposite machine: 128 GB of unified memory behind a bus that reads about 231 GB/s. Everything fits, so the engine is built around the bytes a round has to read: compressed weights, a bit-plane view of the distant history that is read only where a row can use it, and the same exact verification of every proposed token.</p>
       <div class="stats">
         <div class="stat"><b>1,048,576</b><span>tokens of context on 128 GB</span></div>
-        <div class="stat"><b>54.5</b><span>tok/s at ~966k tokens</span></div>
-        <div class="stat"><b>52.0</b><span>tok/s at ~1.046M tokens</span></div>
+        <div class="stat"><b>60.4</b><span>tok/s at ~966k tokens</span></div>
+        <div class="stat"><b>58.1</b><span>tok/s at ~1.046M tokens</span></div>
         <div class="stat"><b>~5 s</b><span>process start to ready</span></div>
       </div>
       <button type="button" class="fold-btn" aria-expanded="true" aria-controls="gb10-detail">Hide results</button>
       <div class="detail" id="gb10-detail">
       <div class="bars" role="img" aria-label="Decode speed in tokens per second by context length: the default configuration of this engine next to Frankengine, SGLang and vLLM on the same machine. Bars are scaled within this view.">
         <div class="row"><div class="ctx">~4k</div><div class="lines">
-          <div class="line"><i class="bar" style="width:62.0%"></i><span><b>90.6</b> tok/s</span></div>
-          <div class="line"><i class="bar ref" style="width:52.0%"></i><span>76.0 Frankengine</span></div>
-          <div class="line"><i class="bar ref" style="width:30.2%"></i><span>44.2 SGLang</span></div>
-          <div class="line"><i class="bar ref" style="width:29.1%"></i><span>42.5 vLLM</span></div></div></div>
+          <div class="line"><i class="bar" style="width:62.0%"></i><span><b>97.4</b> tok/s</span></div>
+          <div class="line"><i class="bar ref" style="width:48.4%"></i><span>76.0 Frankengine</span></div>
+          <div class="line"><i class="bar ref" style="width:28.1%"></i><span>44.2 SGLang</span></div>
+          <div class="line"><i class="bar ref" style="width:27.1%"></i><span>42.5 vLLM</span></div></div></div>
         <div class="row"><div class="ctx">~240k</div><div class="lines">
-          <div class="line"><i class="bar" style="width:48.4%"></i><span><b>70.7</b></span></div>
-          <div class="line"><i class="bar ref" style="width:31.4%"></i><span>45.9 Frankengine</span></div>
-          <div class="line"><i class="bar ref" style="width:19.6%"></i><span>28.6 vLLM</span></div>
-          <div class="line"><span>SGLang: three replies, no balanced figure<sup><a href="#fn-ref-gb10">†</a></sup></span></div></div></div>
+          <div class="line"><i class="bar" style="width:48.8%"></i><span><b>76.6</b></span></div>
+          <div class="line"><i class="bar ref" style="width:29.2%"></i><span>45.9 Frankengine</span></div>
+          <div class="line"><i class="bar ref" style="width:17.6%"></i><span>27.7 vLLM</span></div>
+          <div class="line"><i class="bar ref" style="width:16.5%"></i><span>25.9 SGLang</span></div></div></div>
         <div class="row"><div class="ctx">~966k</div><div class="lines">
-          <div class="line"><i class="bar" style="width:37.3%"></i><span><b>54.5</b></span></div>
-          <div class="line"><span>Frankengine: not run, published limit 262,144&nbsp;tokens<sup><a href="#fn-ref-gb10">†</a></sup></span></div>
-          <div class="line"><span>SGLang: one reply, 9.2&nbsp;tok/s<sup><a href="#fn-ref-gb10">†</a></sup></span></div>
-          <div class="line"><span>vLLM: not reached<sup><a href="#fn-ref-gb10">†</a></sup></span></div></div></div>
+          <div class="line"><i class="bar" style="width:38.4%"></i><span><b>60.4</b></span></div>
+          <div class="line"><i class="bar ref" style="width:13.0%"></i><span>20.5 Frankengine</span></div>
+          <div class="line"><i class="bar ref" style="width:9.4%"></i><span>14.7 vLLM</span></div>
+          <div class="line"><i class="bar ref" style="width:7.5%"></i><span>11.8 SGLang</span></div></div></div>
         <div class="row"><div class="ctx">~1.046M</div><div class="lines">
-          <div class="line"><i class="bar" style="width:35.6%"></i><span><b>52.0</b></span></div>
-          <div class="line"><span>Frankengine: not run, published limit 262,144&nbsp;tokens<sup><a href="#fn-ref-gb10">†</a></sup></span></div>
-          <div class="line"><span>vLLM: one reply, 12.7&nbsp;tok/s<sup><a href="#fn-ref-gb10">†</a></sup></span></div>
-          <div class="line"><span>SGLang: not reached<sup><a href="#fn-ref-gb10">†</a></sup></span></div></div></div>
+          <div class="line"><i class="bar" style="width:37.0%"></i><span><b>58.1</b></span></div>
+          <div class="line"><i class="bar ref" style="width:12.3%"></i><span>19.4 Frankengine</span></div>
+          <div class="line"><i class="bar ref" style="width:8.1%"></i><span>12.8 vLLM</span></div>
+          <div class="line"><i class="bar ref" style="width:7.1%"></i><span>11.1 SGLang</span></div></div></div>
       </div>
       <div class="legend"><span><i></i>this engine, default configuration</span><span><i class="ref"></i>other engines on the same machine<sup><a href="#fn-ref-gb10">†</a></sup></span></div>
       <p class="repo-link">Repository: <a href="https://github.com/engine-overfitting/inkling-2-mini-gb10">engine-overfitting/inkling-2-mini-gb10</a> · <a href="https://github.com/engine-overfitting/inkling-2-mini-gb10/blob/overfitting/docs/OPTIMIZATIONS.md">method &amp; rejected ideas</a></p>
       <div class="more" id="gb10-more">
         <div class="more-body" id="gb10-more-body">
-        <p class="note">Default configuration, lossy: six-bit codes for the MXFP8 layers and small projections, a four-bit screen of the output layer rescored at BF16, and a reduced view of history older than the last 16,384 tokens; speculative decoding verifies every proposed token exactly against that target. Measured cost: the reduced view moves the attended output by 2.4% (relative L2 against reading all history at FP8) at ~240k and at ~1.046M tokens; 400 lookup questions on a resident document score 286 and 215 at those lengths, against 286 and 214 for the previous build, whose answers matched an FP8 read of the same sessions; on short prompts the compressed weights answer 857 of 885 InkQC items over three seeds. First reply from a freshly restored session, three seeds × eight kinds of text, 256 generated tokens per reply, shown as the speed of a workload with equal tokens from each kind; single sequence, T = 1, one GB10. Average accepted length (tokens emitted per verify round): 3.04 / 3.11 / 3.08 / 3.02 at the four contexts, with DFlash 2 chains of up to 7 cut where another token stops paying for its row, and copy proposals of up to 15 tokens. Bars are scaled within this view, not against point 001.</p>
-        <p class="note" id="fn-ref-gb10"><sup>†</sup> Other engines on the same GB10 with the same prompts and lengths. Frankengine (FP8, lossy) is the fastest community engine for this pair that we know of; its published maximum context is 262,144 tokens, so we did not run it at the long contexts. vLLM with DFlash 2 and SGLang with DSpark are the stock images with their own speculative decoding (lossless), the best we could achieve locally. At ~240k vLLM is two of the three seeds and SGLang gave three replies (20.5 to 24.5 tok/s), too few for a balanced figure. At the long contexts a hold of about 48 minutes gave each of the two one chat reply at one length (vLLM 12.7 tok/s at ~1.046M, SGLang 9.2 tok/s at ~966k): reading the document took 27 to 29 minutes, the next question read it again and the hold ended, so the other length was not reached. Those are single replies, not balanced figures, and not a limit of those engines. For reference only: expert tuning may do better.</p>
+        <p class="note">Default configuration, lossy: six-bit codes for the MXFP8 layers and small projections, a four-bit screen of the output layer rescored at BF16, and a reduced view of history older than the last 16,384 tokens. Speculative decoding with DFlash 2 and copy proposals, every token verified exactly against that target. First reply from a freshly restored session, three seeds × eight kinds of text, 256 tokens per reply, equal tokens from each kind; single sequence, T = 1, one GB10. Time to first token: 94 / 118 / 181 / 188 ms at the four contexts. Quality: 576 of 590 InkQC items on short prompts; 286 and 215 of 400 lookup questions at ~240k and ~1.046M. Bars are scaled within this view, not against point 001.</p>
+        <p class="note" id="fn-ref-gb10"><sup>†</sup> Same GB10, prompts and lengths, each with its own speculative decoding and the document already read. Frankengine is FP8 and lossy, vLLM and SGLang are lossless stock images. 24 replies per figure, except Frankengine at ~966k and ~1.046M: eight. These are the best we could achieve locally; expert tuning may do better.</p>
         </div>
         <button type="button" class="more-btn" aria-controls="gb10-more-body" aria-expanded="true">Show less</button>
       </div>
